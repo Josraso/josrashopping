@@ -1,5 +1,9 @@
 # Changelog — Josra Shopping Feed
 
+## 1.1.0 — 2026-12-18
+- Nuevo ajuste en «Qué productos»: «"No enviar" también en los asociados». Con él, una categoría marcada «No enviar» deja fuera todos los productos que estén en ella, aunque su categoría principal sea otra (por ejemplo, sacar del feed todo lo que esté en «Motos matriculables» sin cambiar la categoría principal ni la URL de cada producto).
+- El resumen cuenta aparte los productos que no se envían por este motivo.
+
 ## 1.0.2 — 2026-11-17
 - Disponibilidad con el formato de siempre: «in stock», «out of stock», «backorder». Google acepta los dos formatos, pero los validadores de feeds y otras plataformas solo admiten este.
 

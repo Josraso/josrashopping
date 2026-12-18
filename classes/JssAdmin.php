@@ -277,6 +277,7 @@ class JssAdmin
             'jss_out_of_stock' => array('JSS_OUT_OF_STOCK', 'bool'),
             'jss_backorder_days' => array('JSS_BACKORDER_DAYS', 'days'),
             'jss_min_price' => array('JSS_MIN_PRICE', 'price'),
+            'jss_block_linked' => array('JSS_BLOCK_LINKED', 'bool'),
             'jss_description' => array('JSS_DESCRIPTION', array('long', 'short', 'meta')),
             'jss_brand_fallback' => array('JSS_BRAND_FALLBACK', 'bool'),
             'jss_brand_name' => array('JSS_BRAND_NAME', 'string'),
@@ -432,6 +433,7 @@ class JssAdmin
             $this->switchField('jss_out_of_stock', 'Incluir los agotados', 'Si se incluyen, Google los muestra como «agotado» y vuelven a salir solos al tener stock.', $tab),
             $this->text('jss_backorder_days', 'Plazo de los que se venden sin stock', 'Para productos que admiten pedidos sin stock: Google pide una fecha de disponibilidad. Se usa la fecha de la ficha si la tiene; si no, hoy más estos días.', 'días', $tab),
             $this->text('jss_min_price', 'Precio mínimo', 'No se envían los productos más baratos que esto. 0 = todos.', $this->currencySign(), $tab),
+            $this->switchField('jss_block_linked', '«No enviar» también en los asociados', 'Una categoría marcada «No enviar» deja fuera también los productos que están en ella aunque su categoría principal sea otra. Útil para sacar del feed, por ejemplo, todo lo que esté en «Motos matriculables».', $tab),
         );
     }
 
@@ -733,6 +735,7 @@ class JssAdmin
             'no_image' => 'Sin imagen',
             'no_price' => 'Sin precio',
             'not_orderable' => 'No disponibles para pedidos',
+            'blocked_category' => 'En una categoría marcada «No enviar»',
         );
         foreach (isset($stats['excluded']) ? $stats['excluded'] : array() as $code => $n) {
             $excluded[] = array('label' => isset($labels[$code]) ? $labels[$code] : $code, 'n' => (int) $n);

@@ -31,6 +31,7 @@ class JssSettings
             'JSS_OUT_OF_STOCK' => '1',      // enviar también los agotados
             'JSS_BACKORDER_DAYS' => '7',    // días de plazo de los que se venden sin stock
             'JSS_MIN_PRICE' => '0',         // precio mínimo para enviar
+            'JSS_BLOCK_LINKED' => '0',      // «No enviar» vale también para los productos que solo están asociados a la categoría
             'JSS_DESCRIPTION' => 'long',    // long | short | meta
             'JSS_TITLE_BRAND' => '0',       // poner la marca delante del título
             'JSS_BRAND_FALLBACK' => '1',    // sin fabricante: se usa la marca propia

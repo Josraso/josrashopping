@@ -69,6 +69,7 @@ class JssFeed
     protected $brandCache = array();
     protected $carrierCache = array();
     protected $featureNames = array();
+    protected $blocked = array();
     protected $isoUnitsWeight = array('kg', 'g', 'lb', 'oz');
 
     public function __construct($module, $idShop)
@@ -211,6 +212,7 @@ class JssFeed
             }
         }
         $db = Db::getInstance();
+        $this->blocked = $this->blockedProducts($exportCats);
         if ($this->recordIssues) {
             $db->delete(self::ISSUES, 'id_shop = ' . $this->idShop);
         }
@@ -227,6 +229,10 @@ class JssFeed
                 );
                 foreach ((array) $ids as $row) {
                     $lastId = (int) $row['id_product'];
+                    if (isset($this->blocked[$lastId])) {
+                        $this->exclude('blocked_category');
+                        continue;
+                    }
                     fwrite($fh, $this->productXml($lastId, $idLang));
                 }
                 $this->flushIssues();
@@ -248,6 +254,38 @@ class JssFeed
     }
 
     /** Escapa texto para XML */
+    /**
+     * Con «No enviar también en los asociados»: productos que están en alguna categoría marcada
+     * «No enviar» (o que lo hereda), aunque su categoría principal se envíe.
+     *
+     * @return array id_product => true
+     */
+    protected function blockedProducts(array $exportCats)
+    {
+        if (empty($this->conf['JSS_BLOCK_LINKED']) || !$exportCats) {
+            return array();
+        }
+        $blockedCats = array();
+        foreach ($this->categories as $idCat => $c) {
+            if (!$c['export']) {
+                $blockedCats[] = (int) $idCat;
+            }
+        }
+        if (!$blockedCats) {
+            return array();
+        }
+        $out = array();
+        $rows = Db::getInstance()->executeS(
+            'SELECT DISTINCT cp.id_product FROM `' . _DB_PREFIX_ . 'category_product` cp
+             WHERE cp.id_category IN (' . implode(',', $blockedCats) . ')'
+        );
+        foreach ((array) $rows as $r) {
+            $out[(int) $r['id_product']] = true;
+        }
+
+        return $out;
+    }
+
     protected function x($text)
     {
         $text = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F]/u', '', (string) $text);
